@@ -8,9 +8,7 @@ terraform {
   required_version = ">= 1.3.6"
 }
 
-variable "data_bunker_account_id" {}
-variable "workload_account_id" {}
-variable "recovery_account_id" {}
+
 
 resource "aws_backup_logically_air_gapped_vault" "central_lag_vault" {
   name               = var.lag_vault_name

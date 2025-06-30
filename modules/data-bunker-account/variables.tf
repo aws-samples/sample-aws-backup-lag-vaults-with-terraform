@@ -27,3 +27,29 @@ variable "resource_share_external_principals" {
   type        = bool
   default     = false
 }
+variable "data_bunker_account_id" {
+  description = "The 12-digit AWS account ID for the central backup account"
+  type        = string
+  validation {
+    condition     = can(regex("^\\d{12}$", var.data_bunker_account_id))
+    error_message = "String must be a 12-digit number."
+  }
+}
+
+variable "workload_account_id" {
+  description = "The 12-digit AWS account ID for your target account"
+  type        = string
+  validation {
+    condition     = can(regex("^\\d{12}$", var.workload_account_id))
+    error_message = "String must be a 12-digit number."
+  }
+}
+
+variable "recovery_account_id" {
+  description = "The 12-digit AWS account ID for the recovery account"
+  type        = string
+  validation {
+    condition     = can(regex("^\\d{12}$", var.recovery_account_id))
+    error_message = "String must be a 12-digit number."
+  }
+}

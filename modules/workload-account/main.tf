@@ -8,10 +8,7 @@ terraform {
   required_version = ">= 1.3.6"
 }
 
-variable "lag_vault_arn" {}
-variable "workload_account_id" {}
-variable "data_bunker_account_id" {}
-variable "org_id" {}
+
 
 resource "aws_kms_key" "local_vault_key" {
   description             = "Key used to encrypt the local backup vault(s) in the member account."
