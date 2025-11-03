@@ -16,7 +16,7 @@ resource "aws_backup_logically_air_gapped_vault" "central_lag_vault" {
   min_retention_days = var.lag_vault_min_retention_days
 }
 
-resource "aws_backup_vault_policy" "lag_resrouce_policy" {
+resource "aws_backup_vault_policy" "lag_resource_policy" {
   backup_vault_name = aws_backup_logically_air_gapped_vault.central_lag_vault.name
   policy = jsonencode({
     "Version" : "2012-10-17",
